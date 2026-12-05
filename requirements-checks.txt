@@ -1,0 +1,2 @@
+# Always validate against the supported published release, not a local checkout.
+imrnns[train,eval]==0.3.0

@@ -1,0 +1,14 @@
+{
+  "name": "imrnns-website",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:links": "python3 scripts/check_links.py",
+    "test:examples": "python scripts/check_examples.py",
+    "preview": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.58.2"
+  }
+}

@@ -1,436 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IMRNNs | Interpretable Dense Retrieval via Embedding Modulation</title>
-    <meta name="description" content="Official project website for IMRNNs: interpretable dense retrieval adapters via bidirectional embedding modulation." />
-    <link rel="canonical" href="https://yashsaxena21.github.io/IMRNNs-web/" />
-    <meta name="theme-color" content="#060d18" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="IMRNNs | Interpretable Dense Retrieval via Embedding Modulation" />
-    <meta property="og:description" content="Official project website for IMRNNs, a dense retrieval adapter that modulates embeddings while keeping the base retriever frozen." />
-    <meta property="og:url" content="https://yashsaxena21.github.io/IMRNNs-web/" />
-    <meta property="og:image" content="https://yashsaxena21.github.io/IMRNNs-web/assets/og-card.svg" />
-    <meta property="og:image:type" content="image/svg+xml" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="IMRNNs | Interpretable Dense Retrieval via Embedding Modulation" />
-    <meta name="twitter:description" content="Official project website for IMRNNs, with paper, code, checkpoints, and an interactive method visualization." />
-    <meta name="twitter:image" content="https://yashsaxena21.github.io/IMRNNs-web/assets/og-card.svg" />
-    <link rel="icon" type="image/png" href="./assets/imrnns-given-icon-tight.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <div class="site-shell">
-
-      <!-- ── Ambient blobs ── -->
-      <div class="ambient ambient-a"></div>
-      <div class="ambient ambient-b"></div>
-      <div class="ambient ambient-c"></div>
-
-      <!-- ── Nav ── -->
-      <header class="topbar">
-        <a class="brand" href="#hero" aria-label="IMRNNs home">
-          <img class="brand-wordmark" src="./assets/imrnns-given-wordmark-header.png" alt="IMRNNs" />
-        </a>
-        <nav class="topnav" aria-label="Primary">
-          <a href="#method">Method</a>
-          <a href="#paper">Paper</a>
-          <a href="#use">Use</a>
-          <a href="#ecosystem">Links</a>
-        </nav>
-      </header>
-
-      <main>
-
-        <!-- ── Hero ── -->
-        <section class="hero reveal" id="hero">
-          <div class="hero-copy">
-            <p class="eyebrow">Official Project Website · EACL 2026</p>
-            <h1>Interpretable retrieval via embedding modulation.</h1>
-            <p class="lede">
-              <span class="lede-strong">Interpretable Modular Retrieval Neural Networks (IMRNNs)</span> augments frozen dense retrievers with two lightweight adapters: one uses the query to modulate document embeddings, the other uses retrieved documents to refine the query. The base retriever stays frozen. The semantic shift is visible, attributable, and inspectable.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="https://github.com/YashSaxena21/IMRNNs" target="_blank" rel="noopener noreferrer">
-                <img class="button-mark button-mark-dark" src="./assets/github-mark.svg" alt="" aria-hidden="true" />
-                GitHub
-              </a>
-              <a class="button button-secondary" href="https://huggingface.co/yashsaxena21/IMRNNs" target="_blank" rel="noopener noreferrer">
-                <img class="button-mark" src="./assets/hf-logo.svg" alt="" aria-hidden="true" />
-                Hugging Face
-              </a>
-              <a class="button button-ghost" href="https://arxiv.org/abs/2601.20084" target="_blank" rel="noopener noreferrer">
-                Read the Paper →
-              </a>
-            </div>
-
-            <div class="stats-row">
-              <div class="stat-pill">
-                <span class="stat-val">+6.35%</span>
-                <span class="stat-lbl">nDCG</span>
-              </div>
-              <div class="stat-divider"></div>
-              <div class="stat-pill">
-                <span class="stat-val">+7.14%</span>
-                <span class="stat-lbl">Recall</span>
-              </div>
-              <div class="stat-divider"></div>
-              <div class="stat-pill">
-                <span class="stat-val">+7.04%</span>
-                <span class="stat-lbl">MRR</span>
-              </div>
-              <a class="stat-source" href="https://arxiv.org/abs/2601.20084" target="_blank" rel="noopener noreferrer">
-                Reported paper averages across seven BEIR benchmarks
-              </a>
-            </div>
-          </div>
-
-          <aside class="hero-panel reveal">
-            <div class="hero-note glass">
-              <div class="hero-note-head">
-                <img class="hero-logo-lg" src="./assets/imrnns-given-icon-tight.png" alt="" aria-hidden="true" />
-                <div>
-                  <p class="eyebrow">Project Summary</p>
-                  <strong>Frozen retriever. Bidirectional adapters. Causal attribution.</strong>
-                </div>
-              </div>
-              <ul class="feature-list">
-                <li>Operates on frozen dense retriever embeddings with no re-encoding</li>
-                <li>Two adapters: query→doc modulation + doc→query refinement</li>
-                <li>Back-projects modulation vectors to interpretable token concepts</li>
-                <li>Ships with package, training CLI, and released adapter checkpoints</li>
-              </ul>
-              <div class="note-badges">
-                <span class="badge badge-amber">Information Retrieval</span>
-                <span class="badge badge-teal">Interpretability</span>
-                <span class="badge badge-blue">Plug &amp; Play</span>
-              </div>
-            </div>
-
-            <div class="hero-authors">
-              <a class="author-card author-card-compact glass" href="https://yashsaxena21.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">
-                <img src="./assets/yash-portrait.png" alt="Yash Saxena portrait" loading="lazy" />
-                <div class="author-info">
-                  <strong>Yash Saxena</strong>
-                  <span>PhD Student, Computer Science, University of Maryland, Baltimore County</span>
-                </div>
-              </a>
-              <a class="author-card author-card-compact glass" href="https://ebiquity.umbc.edu/person/html/Ankur/Padia" target="_blank" rel="noopener noreferrer">
-                <img src="./assets/ankur-padia.png" alt="Ankur Padia portrait" loading="lazy" />
-                <div class="author-info">
-                  <strong>Ankur Padia</strong>
-                  <span>Director, Liberty Mutual Insurance</span>
-                </div>
-              </a>
-              <a class="author-card author-card-compact glass" href="https://www.linkedin.com/in/kalpagunaratna/" target="_blank" rel="noopener noreferrer">
-                <img src="./assets/kalpa-gunaratna.jpg" alt="Kalpa Gunaratna portrait" loading="lazy" />
-                <div class="author-info">
-                  <strong>Kalpa Gunaratna</strong>
-                  <span>Independent Researcher</span>
-                </div>
-              </a>
-              <a class="author-card author-card-compact glass" href="https://manasgaur.github.io/" target="_blank" rel="noopener noreferrer">
-                <img src="./assets/manas-gaur.jpg" alt="Manas Gaur portrait" loading="lazy" />
-                <div class="author-info">
-                  <strong>Manas Gaur</strong>
-                  <span>Assistant Professor, Computer Science and Electrical Engineering, University of Maryland, Baltimore County</span>
-                </div>
-              </a>
-            </div>
-          </aside>
-        </section>
-
-        <!-- ── Affiliations ── -->
-        <section class="band band-logos reveal" aria-label="Affiliations">
-          <p class="eyebrow" style="margin-bottom:1.1rem">Affiliations &amp; Release Surfaces</p>
-          <div class="logo-rail">
-            <a class="logo-chip" href="https://styleguide.umbc.edu/logos/" target="_blank" rel="noopener noreferrer">
-              <img src="./assets/umbc-shield.png" alt="UMBC" />
-              <span>UMBC</span>
-            </a>
-            <a class="logo-chip" href="https://kai2.umbc.edu/" target="_blank" rel="noopener noreferrer">
-              <img src="./assets/kai2-logo.jpg" alt="KAI2 Lab" />
-              <span>KAI2 Lab</span>
-            </a>
-            <a class="logo-chip" href="https://huggingface.co/yashsaxena21/IMRNNs" target="_blank" rel="noopener noreferrer">
-              <img src="./assets/hf-logo.svg" alt="Hugging Face" />
-              <span>Hugging Face</span>
-            </a>
-            <a class="logo-chip" href="https://github.com/YashSaxena21/IMRNNs" target="_blank" rel="noopener noreferrer">
-              <img src="./assets/github-mark.svg" alt="GitHub" />
-              <span>GitHub</span>
-            </a>
-            <a class="logo-chip" href="https://2026.eacl.org/program/findings-accepted/" target="_blank" rel="noopener noreferrer">
-              <img class="logo-chip-wide" src="./assets/eacl2026-logo.png" alt="EACL 2026" />
-              <span>EACL 2026</span>
-            </a>
-          </div>
-        </section>
-
-        <!-- ── Method ── -->
-        <section class="band band-method reveal" id="method">
-          <div class="section-head">
-            <p class="eyebrow">Method</p>
-            <h2>How IMRNNs modulates embeddings</h2>
-            <p>Starting from a frozen dense retriever, IMRNNs projects embeddings into a compact working space and applies two learned MLP adapters bidirectionally, exposing interpretable semantic shifts between queries and documents.</p>
-          </div>
-
-          <div class="method-grid">
-
-            <!-- Canvas animation -->
-            <div class="animation-shell glass">
-            <div class="animation-header">
-              <div>
-                <p class="eyebrow">Live Visualization</p>
-                <h3>Embedding Space Modulation</h3>
-              </div>
-              <div class="animation-controls">
-                <span class="stage-pill" id="stage-pill">Step 1 / 4</span>
-                <button class="motion-toggle" id="viz-toggle" type="button" aria-pressed="false">Pause Motion</button>
-              </div>
-            </div>
-            <div class="animation-meta">
-              <div class="query-card">
-                <span class="query-kicker">Query</span>
-                <p>What is the currency of Mexico?</p>
-              </div>
-              <div class="animation-legend" aria-label="Visualization legend">
-                <span class="legend-chip legend-query">Q Query</span>
-                <span class="legend-chip legend-pos">D+ Relevant</span>
-                <span class="legend-chip legend-mid">D Support</span>
-                <span class="legend-chip legend-neg">D- Irrelevant</span>
-              </div>
-            </div>
-            <div class="canvas-wrap" aria-label="Animated embedding space visualization">
-              <canvas id="embedding-canvas"></canvas>
-            </div>
-              <div class="stage-copy">
-                <span class="stage-copy-kicker">Current Step</span>
-                <h4 id="stage-title">Projection into the working space</h4>
-                <p id="stage-description">IMRNNs starts from the frozen retriever's static embedding space and projects query and document embeddings into a compact working space for modulation.</p>
-              </div>
-            </div>
-
-            <!-- Cards -->
-            <div class="method-cards">
-              <article class="glass narrative-card">
-                <div class="card-icon card-icon-q">A<sub>q</sub></div>
-                <h3>Query-conditioned document modulation</h3>
-                <p>The query adapter predicts an affine transform from the projected query and applies it to each candidate document, pulling relevant ones closer and pushing irrelevant ones away.</p>
-              </article>
-              <article class="glass narrative-card">
-                <div class="card-icon card-icon-d">A<sub>d</sub></div>
-                <h3>Document-conditioned query refinement</h3>
-                <p>The document adapter produces document-side transforms whose aggregate shifts the query toward the relevant semantic neighborhood before final cosine scoring.</p>
-              </article>
-              <article class="glass narrative-card">
-                <div class="card-icon card-icon-i">∇</div>
-                <h3>Token-level attribution via back-projection</h3>
-                <p>Modulation vectors are back-projected via Moore-Penrose pseudoinverse to expose the token concepts, such as <em>Peso</em> and <em>Mexico</em>, that causally drove each ranking change.</p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- ── Paper ── -->
-        <section class="band band-paper reveal" id="paper">
-          <div class="section-head">
-            <p class="eyebrow">Paper</p>
-            <h2>What the paper establishes</h2>
-            <p>The paper presents IMRNNs as a retrieval adapter that works directly in embedding space. The base retriever remains frozen, the adapters are lightweight, and the ranking changes can be traced back to concrete token concepts.</p>
-          </div>
-
-          <div class="paper-grid">
-            <article class="glass narrative-card">
-              <h3>Core idea</h3>
-              <p>IMRNNs adds two MLP adapters on top of a frozen dense retriever. One modulates document embeddings using the query, and the other refines the query using the candidate documents.</p>
-            </article>
-            <article class="glass narrative-card">
-              <h3>Training setup</h3>
-              <p>The adapters are trained with margin-based ranking loss and hard negatives while the underlying encoder is kept fixed. This preserves the original retriever and limits training cost.</p>
-            </article>
-            <article class="glass narrative-card">
-              <h3>Serving path</h3>
-              <p>Document embeddings are cached offline. At runtime, IMRNNs applies lightweight modulation and cosine scoring on top of those cached representations, which keeps the system practical for real retrieval pipelines.</p>
-            </article>
-            <article class="glass narrative-card">
-              <h3>Interpretability</h3>
-              <p>The explanation is part of the model itself, not a separate post-hoc layer. The same modulation vectors that change rankings can be back-projected to reveal the concepts that mattered most.</p>
-            </article>
-          </div>
-
-          <div class="paper-actions">
-            <a class="button button-primary" href="https://arxiv.org/abs/2601.20084" target="_blank" rel="noopener noreferrer">Read the Paper</a>
-          </div>
-
-          <div class="citation-shell glass">
-            <div class="citation-head">
-              <div>
-                <p class="eyebrow">Citation</p>
-                <h3>Cite the paper</h3>
-              </div>
-              <button class="citation-copy" type="button" data-copy-target="citation-bibtex">Copy BibTeX</button>
-            </div>
-            <pre class="citation-pre"><code id="citation-bibtex">@misc{saxena2026imrnns,
-  title={IMRNNs: An Efficient Method for Interpretable Dense Retrieval via Embedding Modulation},
-  author={Yash Saxena and Ankur Padia and Kalpa Gunaratna and Manas Gaur},
-  year={2026},
-  eprint={2601.20084},
-  archivePrefix={arXiv},
-  note={Accepted to EACL 2026}
-}</code></pre>
-          </div>
-        </section>
-
-        <!-- ── Use ── -->
-        <section class="band band-use reveal" id="use">
-          <div class="section-head">
-            <p class="eyebrow">Use IMRNNs</p>
-            <h2>Start from released adapters or train your own</h2>
-            <p>Use Hugging Face for published checkpoints. Use the GitHub package to cache embeddings, train on new datasets, or attach adapters to a different dense retriever.</p>
-          </div>
-
-          <div class="tab-shell glass">
-            <div class="tab-nav" role="tablist" aria-label="Usage examples">
-              <button class="tab active" id="tab-quick-start" type="button" role="tab" aria-selected="true" aria-controls="quick-start" data-tab="quick-start">Quick Start</button>
-              <button class="tab" id="tab-train" type="button" role="tab" aria-selected="false" aria-controls="train" tabindex="-1" data-tab="train">Training Pipeline</button>
-              <button class="tab" id="tab-custom" type="button" role="tab" aria-selected="false" aria-controls="custom" tabindex="-1" data-tab="custom">Custom Retriever</button>
-            </div>
-
-            <div class="tab-panel active" id="quick-start" role="tabpanel" aria-labelledby="tab-quick-start" tabindex="0">
-              <pre><code>from imrnns import IMRNNAdapter
-
-# Load base retriever + IMRNN adapter checkpoint from Hugging Face
-adapter = IMRNNAdapter.from_pretrained(
-    encoder="minilm",
-    dataset="webis-touche2020",
-    repo_id="yashsaxena21/IMRNNs",
-    device="cpu",
-)
-
-scores = adapter.score(
-    query="Should social media platforms ban political advertising?",
-    documents=[
-        "Restricting political ads can reduce targeted misinformation.",
-        "A recipe for roasted cauliflower with tahini sauce.",
-        "Ad transparency archives improve auditing of campaign messaging.",
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMRNNs · Interpretable Dense Retrieval · Findings of EACL 2026</title>
+  <meta name="description" content="IMRNNs: An Efficient Method for Interpretable Dense Retrieval via Embedding Modulation. Findings of EACL 2026. Install, rank, explain, and contribute with IMRNNs 0.3.0." />
+  <link rel="canonical" href="https://yashsaxena21.github.io/IMRNNs-web/" />
+  <meta name="theme-color" content="#fafbfd" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="IMRNNs · Findings of EACL 2026" />
+  <meta property="og:description" content="Interpretable dense retrieval through bidirectional embedding modulation. Paper, working SciFact examples, and IMRNNs 0.3.0." />
+  <meta property="og:url" content="https://yashsaxena21.github.io/IMRNNs-web/" />
+  <meta property="og:image" content="https://yashsaxena21.github.io/IMRNNs-web/assets/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="IMRNNs — Interpretable dense retrieval via embedding modulation. Findings of EACL 2026." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IMRNNs · Findings of EACL 2026" />
+  <meta name="twitter:description" content="Frozen embeddings. Bidirectional modulation. Inspectable retrieval." />
+  <meta name="twitter:image" content="https://yashsaxena21.github.io/IMRNNs-web/assets/og-card.png" />
+  <meta name="twitter:image:alt" content="IMRNNs — Interpretable dense retrieval via embedding modulation. Findings of EACL 2026." />
+  <meta name="citation_title" content="IMRNNs: An Efficient Method for Interpretable Dense Retrieval via Embedding Modulation" />
+  <meta name="citation_author" content="Yash Saxena" />
+  <meta name="citation_author" content="Ankur Padia" />
+  <meta name="citation_author" content="Kalpa Gunaratna" />
+  <meta name="citation_author" content="Manas Gaur" />
+  <meta name="citation_publication_date" content="2026/03" />
+  <meta name="citation_conference_title" content="Findings of the Association for Computational Linguistics: EACL 2026" />
+  <meta name="citation_firstpage" content="6324" />
+  <meta name="citation_lastpage" content="6337" />
+  <meta name="citation_doi" content="10.18653/v1/2026.findings-eacl.333" />
+  <meta name="citation_pdf_url" content="https://aclanthology.org/2026.findings-eacl.333.pdf" />
+  <script type="application/ld+json">{
+    "@context": "https://schema.org", "@type": "ScholarlyArticle",
+    "name": "IMRNNs: An Efficient Method for Interpretable Dense Retrieval via Embedding Modulation",
+    "headline": "IMRNNs: An Efficient Method for Interpretable Dense Retrieval via Embedding Modulation",
+    "author": [
+      {"@type":"Person","name":"Yash Saxena","affiliation":{"@type":"Organization","name":"University of Maryland, Baltimore County"}},
+      {"@type":"Person","name":"Ankur Padia","affiliation":{"@type":"Organization","name":"University of Maryland, Baltimore County"}},
+      {"@type":"Person","name":"Kalpa Gunaratna","affiliation":{"@type":"Organization","name":"Independent Researcher"}},
+      {"@type":"Person","name":"Manas Gaur","affiliation":{"@type":"Organization","name":"University of Maryland, Baltimore County"}}
     ],
+    "datePublished": "2026-03", "pagination": "6324–6337",
+    "isPartOf": {"@type":"PublicationVolume","name":"Findings of the Association for Computational Linguistics: EACL 2026"},
+    "publisher": {"@type":"Organization","name":"Association for Computational Linguistics"},
+    "identifier": "10.18653/v1/2026.findings-eacl.333",
+    "url": "https://aclanthology.org/2026.findings-eacl.333/",
+    "sameAs": "https://doi.org/10.18653/v1/2026.findings-eacl.333",
+    "encoding": {"@type":"MediaObject","contentUrl":"https://aclanthology.org/2026.findings-eacl.333.pdf","encodingFormat":"application/pdf"}
+  }</script>
+  <script>
+    // Restore the saved theme before the first paint.
+    try {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (_) { /* System colors remain available without storage. */ }
+  </script>
+  <link rel="icon" type="image/png" href="./assets/imrnns-given-icon-tight.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="#hero" aria-label="IMRNNs home"><img src="./assets/imrnns-given-wordmark-header.png" alt="IMRNNs" width="151" height="34" /></a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#method">Method</a><a href="#results">Results</a><a href="#use">Get started</a><a href="#paper">Paper</a><a href="https://pypi.org/project/imrnns/0.3.0/">PyPI <span aria-hidden="true">↗</span></a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" hidden><span id="theme-symbol" aria-hidden="true">☾</span></button>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="hero container" id="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow venue-line"><span class="status-dot" aria-hidden="true"></span> Findings of EACL 2026 <span class="muted">/ Research &amp; open source</span></p>
+          <h1><span class="title-project">IMRNNs:</span> An Efficient Method for <em>Interpretable Dense Retrieval</em> via Embedding Modulation</h1>
+          <p class="lede">Make the interaction between a query and its documents inspectable. Two lightweight adapters modulate frozen embeddings, then rank documents in the adapted space.</p>
+          <div class="hero-authors" aria-label="Paper authors">
+            <a class="" href="https://yashsaxena21.github.io/Portfolio/">Yash Saxena<sup>1</sup></a><span>·</span><a class="" href="https://ebiquity.umbc.edu/person/html/Ankur/Padia">Ankur Padia<sup>1</sup></a><span>·</span><a class="" href="https://www.linkedin.com/in/kalpagunaratna/">Kalpa Gunaratna<sup>2</sup></a><span>·</span><a class="" href="https://manasgaur.github.io/">Manas Gaur<sup>1</sup></a>
+          </div>
+          <p class="affiliations"><sup>1</sup> University of Maryland, Baltimore County &nbsp; <sup>2</sup> Independent Researcher<br /><span>Affiliations as published in the paper.</span></p>
+          <div class="actions">
+            <a class="button button-primary" href="#use">Get started <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="https://aclanthology.org/2026.findings-eacl.333/">Read the paper</a>
+            <a class="text-link" href="#checkpoints">Explore models <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <aside class="hero-aside" aria-label="Project at a glance">
+          <div class="overview-card">
+            <div class="overview-brand"><img src="./assets/imrnns-given-icon-tight.png" alt="" width="72" height="72" /><span class="eyebrow">The retrieval layer,<br />made inspectable.</span></div>
+            <div class="pipeline-item"><span class="step-number">01</span><div><strong>Start with frozen embeddings</strong><p>Keep your base encoder. Reuse document vectors.</p></div></div>
+            <div class="pipeline-connector" aria-hidden="true">↓</div>
+            <div class="pipeline-item pipeline-highlight"><span class="step-number">02</span><div><strong>Modulate both sides</strong><p>Query → documents<br />Documents → query</p></div></div>
+            <div class="pipeline-connector" aria-hidden="true">↓</div>
+            <div class="pipeline-item"><span class="step-number">03</span><div><strong>Rank. Inspect. Explain.</strong><p>Cosine scores, exact vector shifts, vocabulary concepts.</p></div></div>
+            <div class="overview-foot"><span>Frozen encoder</span><span>Trainable adapters</span></div>
+          </div>
+          <a class="release-note" href="https://github.com/YashSaxena21/IMRNNs/blob/main/CHANGELOG.md#030--2026-12-04"><span class="release-tag">v0.3.0</span><span>Now with one-command model contributions <span aria-hidden="true">↗</span></span></a>
+        </aside>
+      </div>
+      <div class="research-stats">
+        <div><strong>+6.35<span>%</span></strong><span>nDCG</span></div>
+        <div><strong>+7.14<span>%</span></strong><span>Recall</span></div>
+        <div><strong>+7.04<span>%</span></strong><span>MRR</span></div>
+        <p class="stat-source">Average gains reported in the paper across seven BEIR benchmarks and its baseline comparisons. Outcomes depend on the encoder, data, and evaluation setup. <a href="#results">See context &amp; evidence →</a> <a href="https://aclanthology.org/2026.findings-eacl.333/">Source: published abstract ↗</a></p>
+      </div>
+    </section>
+
+    <section class="section container reveal" id="method">
+      <div class="section-head"><div><p class="eyebrow">01 / Method</p><h2>A conversation between<br />query and documents.</h2></div><p>Interpretable Modular Retrieval Neural Networks (IMRNNs) learns how to adjust embeddings while keeping the dense retriever frozen.</p></div>
+      <div class="method-grid">
+        <figure class="animation-shell">
+          <div class="animation-header"><div><p class="eyebrow">Interactive schematic</p><h3>Embedding modulation</h3></div><span class="stage-pill" id="stage-pill">Step 1 / 4</span></div>
+          <div class="query-card"><span class="eyebrow">SciFact claim 130</span><p>Articles published in open access format are more likely to be cited than traditional journals.</p></div>
+          <div class="canvas-wrap" role="img" aria-label="Schematic of query and document embedding modulation" aria-describedby="viz-description"><canvas id="embedding-canvas" aria-hidden="true">Query Q and documents D1, D2, and D3 move through projection, document modulation, query refinement, and cosine scoring. The same steps are described below.</canvas></div>
+          <div class="animation-legend"><span class="legend-query">● Q Claim</span><span class="legend-pos">● D1 Citation study</span><span class="legend-mid">● D2 Medical trips</span><span class="legend-neg">● D3 Peer review</span></div>
+          <div class="stage-copy" aria-live="off"><p class="eyebrow">Current step</p><h4 id="stage-title">Project frozen embeddings</h4><p id="stage-description">The base encoder produces query and document vectors. The learned projector maps them into the adapter’s working space.</p></div>
+          <div class="animation-controls" id="viz-controls" hidden><button id="viz-prev" type="button" aria-label="Previous illustration step">← Previous</button><button id="viz-toggle" type="button" aria-pressed="false">Play motion</button><button id="viz-next" type="button" aria-label="Next illustration step">Next →</button></div>
+          <figcaption id="viz-description">A conceptual illustration of the modulation stages in <a href="https://aclanthology.org/2026.findings-eacl.333.pdf#page=2">Figure 1</a>. Positions, movement, and concept labels are schematic. Run the SciFact example below to obtain model-generated scores.</figcaption>
+        </figure>
+        <div class="method-cards">
+          <article class="method-card"><span class="card-index">A<sub>q</sub></span><h3>Let the query guide the documents</h3><p>A query-conditioned affine transform adjusts candidate document embeddings. The learned shifts depend on the current query.</p></article>
+          <article class="method-card"><span class="card-index">A<sub>d</sub></span><h3>Let the documents refine the query</h3><p>Feedback aggregated from the candidate set adjusts the query. Cosine similarity in this modulated space determines the final ordering.</p></article>
+          <article class="method-card"><span class="card-index">Δ</span><h3>Inspect the change</h3><p>Modulation vectors give the exact embedding changes. A Moore–Penrose back-projection maps them toward encoder-vocabulary directions for approximate concept labels.</p></article>
+        </div>
+      </div>
+      <div class="note-grid"><div class="note"><h3>What caching saves</h3><p>Cached document embeddings avoid repeated document encoding. A new text query still needs encoding; adapters then operate on the query and candidate vectors.</p></div><div class="note"><h3>What explanations can tell you</h3><p>Vector changes are exact. Vocabulary labels are approximate and may be noisy, ambiguous, or WordPiece fragments. They are inspection aids, not complete natural-language rationales. <a href="https://aclanthology.org/2026.findings-eacl.333.pdf#page=7">Read the discussion ↗</a></p></div></div>
+    </section>
+
+    <section class="section section-tinted" id="walkthrough"><div class="container">
+      <div class="section-head"><div><p class="eyebrow">02 / A real retrieval example</p><h2>From a scientific claim<br />to a ranked result.</h2></div><p>Explore how the released MiniLM–SciFact adapter ranks three scientific document titles for an open-access citation claim.</p></div>
+      <div class="walkthrough-grid"><div class="claim-panel"><span class="eyebrow">Claim 130 / SciFact test set</span><blockquote>“Articles published in open access format are more likely to be cited than traditional journals.”</blockquote><p>The official relevance judgments identify <strong>27768226</strong> as relevant. Here we rank titles only; this small example is separate from full-corpus evaluation.</p><a href="https://huggingface.co/datasets/BeIR/scifact">Dataset &amp; corpus ↗</a> <a href="https://huggingface.co/datasets/BeIR/scifact-qrels">Relevance judgments ↗</a></div>
+      <ol class="document-list"><li><span class="doc-label">D1 <span>Relevant</span></span><h3>Open Access Increases Citation Rate</h3><code>27768226</code><p>Directly addresses the relationship between open access and citation rates.</p></li><li><span class="doc-label">D2</span><h3>Short-term medical service trips: a systematic review of the evidence.</h3><code>38180456</code><p>Medical service research; not evidence about open-access citation rates.</p></li><li><span class="doc-label">D3</span><h3>Effect on the quality of peer review of blinding reviewers and asking them to sign their reports: a randomized controlled trial.</h3><code>16979690</code><p>Related to publishing, but studies peer-review practice rather than citations.</p></li></ol></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="SciFact walkthrough scores"><table><caption>Observed CPU output · released MiniLM–SciFact checkpoint · three titles</caption><thead><tr><th scope="col">Rank</th><th scope="col">Document</th><th scope="col">Base cosine</th><th scope="col">Adapted cosine</th><th scope="col">Change</th></tr></thead><tbody><tr><td>1</td><th scope="row">D1 · 27768226</th><td>0.6616</td><td>0.6380</td><td>−0.0236</td></tr><tr><td>2</td><th scope="row">D2 · 38180456</th><td>0.1311</td><td>0.1115</td><td>−0.0196</td></tr><tr><td>3</td><th scope="row">D3 · 16979690</th><td>0.1331</td><td>0.1096</td><td>−0.0235</td></tr></tbody></table></div>
+      <p class="table-note">The relevant document stays first; D2 moves ahead of D3. A negative score change means that pair’s cosine decreased. Ranking quality depends on the relative order of the whole candidate set. Scores are similarities, not probabilities. <a href="#use">Run this example →</a></p>
+    </div></section>
+
+    <section class="section container reveal" id="results">
+      <div class="section-head"><div><p class="eyebrow">03 / Results &amp; scope</p><h2>Evidence you can inspect.</h2></div><p>Understand the published research and the checkpoint you can download today.</p></div>
+      <div class="results-context"><div><span class="eyebrow">Published study</span><h3>Seven benchmarks, multiple retrievers</h3><p>The abstract reports +6.35% nDCG, +7.14% recall, and +7.04% MRR across MS MARCO, Natural Questions, HotpotQA, SciFact, TREC-COVID, FiQA-2018, and Webis-Touché 2020.</p><p>The paper compares frozen e5, MiniLM, and BGE encoders and adapter families including DIME, SEARCH-ADAPTOR, and HYPENCODER. These aggregate gains do not predict every encoder–dataset outcome.</p><a href="https://aclanthology.org/2026.findings-eacl.333.pdf#page=7">Paper results, Tables 2–4 ↗</a></div><div class="metric-definitions"><dl><div><dt>nDCG@10</dt><dd>Rewards relevant documents near the top of the first ten results, accounting for relevance grades.</dd></div><div><dt>Recall@10</dt><dd>The fraction of relevant documents retrieved among the first ten results.</dd></div><div><dt>MRR@10</dt><dd>Reciprocal rank of the first relevant result within the top ten, averaged across queries.</dd></div></dl></div></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Released checkpoint evaluation"><table><caption>Released checkpoint · official 300-query SciFact test set</caption><thead><tr><th scope="col">Metric</th><th scope="col">Base MiniLM</th><th scope="col">IMRNNs</th><th scope="col">Absolute gain</th></tr></thead><tbody><tr><th scope="row">nDCG@10</th><td>0.64508</td><td class="result-highlight">0.69166</td><td>+0.04658</td></tr><tr><th scope="row">Recall@10</th><td>0.78333</td><td class="result-highlight">0.84333</td><td>+0.06000</td></tr><tr><th scope="row">MRR@10</th><td>0.60472</td><td class="result-highlight">0.64800</td><td>+0.04328</td></tr></tbody></table></div>
+      <p class="table-note">Base and adapted retrieval share top-100 candidates. These released-checkpoint measurements use the package’s validation recipe and are separate from the paper’s aggregate percentages. Across the three held-out datasets in the release study, two improved on all three metrics; NFCorpus had a small MRR decrease. <a href="https://github.com/YashSaxena21/IMRNNs/blob/main/TRAINING_STUDY.md">Configuration, splits &amp; full release study ↗</a></p>
+    </section>
+
+    <section class="section section-tinted" id="use"><div class="container">
+      <div class="section-head"><div><p class="eyebrow">04 / Installation &amp; usage</p><h2>Start with a working example.</h2></div><p>IMRNNs <a href="https://pypi.org/project/imrnns/0.3.0/">0.3.0</a> · <a href="https://github.com/YashSaxena21/IMRNNs/blob/main/CHANGELOG.md">Release notes ↗</a><br />A Python package for ranking text or existing embeddings.</p></div>
+      <div class="install-grid"><div><h3>Install the released package</h3><p>Use Python <strong>3.10–3.12</strong>, the supported and tested versions. CPU inference is supported. For an available GPU and a CUDA-enabled PyTorch installation, set <code>device="cuda"</code>.</p></div><div><div class="code-window"><div class="code-head"><span>Terminal · install</span><button type="button" data-copy-target="code-install" aria-label="Copy Terminal · install" hidden>Copy</button></div><pre tabindex="0" aria-label="Terminal · install"><code id="code-install" data-example="install">python -m pip install &quot;imrnns==0.3.0&quot;</code></pre></div><p class="small-text">First use downloads the adapter weights and pinned MiniLM encoder. Allow an internet connection and local cache space; later calls reuse those files.</p></div></div>
+      <div class="tab-shell">
+        <div class="tab-nav" id="usage-tabs" aria-label="Python usage examples" hidden><button id="tab-quick-start" class="tab" type="button" data-tab="quick-start">Rank text</button><button id="tab-explain" class="tab" type="button" data-tab="explain">Explain</button><button id="tab-embeddings" class="tab" type="button" data-tab="embeddings">Use embeddings</button></div>
+        <section class="tab-panel" id="quick-start" aria-labelledby="tab-quick-start"><div class="panel-intro"><h3>Rank the SciFact documents</h3><p>Run this after installation. <code>rank()</code> returns <code>RetrievalResult</code> objects sorted by adapted score.</p></div><div class="code-window"><div class="code-head"><span>Python · rank text</span><button type="button" data-copy-target="code-quick-start" aria-label="Copy Python · rank text" hidden>Copy</button></div><pre tabindex="0" aria-label="Python · rank text"><code id="code-quick-start" data-example="python">from imrnns import IMRNNAdapter
+
+CLAIM = (
+    &quot;Articles published in open access format are more &quot;
+    &quot;likely to be cited than traditional journals.&quot;
+)
+DOCUMENTS = {
+    &quot;27768226&quot;: &quot;Open Access Increases Citation Rate&quot;,
+    &quot;38180456&quot;: (
+        &quot;Short-term medical service trips: &quot;
+        &quot;a systematic review of the evidence.&quot;
+    ),
+    &quot;16979690&quot;: (
+        &quot;Effect on the quality of peer review of &quot;
+        &quot;blinding reviewers and asking them to sign &quot;
+        &quot;their reports: a randomized controlled trial.&quot;
+    ),
+}
+
+adapter = IMRNNAdapter.from_pretrained(
+    encoder=&quot;minilm&quot;, dataset=&quot;scifact&quot;, device=&quot;cpu&quot;,
+)
+results = adapter.rank(
+    query=CLAIM,
+    documents=list(DOCUMENTS.values()),
+    document_ids=list(DOCUMENTS),
     top_k=3,
 )
+for result in results:
+    print(
+        result.rank, result.document_id,
+        f&quot;base={result.base_score:.4f}&quot;,
+        f&quot;adapted={result.adapted_score:.4f}&quot;,
+        f&quot;delta={result.score_delta:+.4f}&quot;,
+        sep=&quot; | &quot;,
+    )</code></pre></div><details class="expected-output" open><summary>Expected output · CPU</summary><pre tabindex="0"><code id="expected-ranking">1 | 27768226 | base=0.6616 | adapted=0.6380 | delta=-0.0236
+2 | 38180456 | base=0.1311 | adapted=0.1115 | delta=-0.0196
+3 | 16979690 | base=0.1331 | adapted=0.1096 | delta=-0.0235</code></pre><p>Small floating-point differences may occur across platforms.</p></details><p class="panel-note"><code>rank</code> is the new position; <code>index</code> is the original candidate position. Each result includes your <code>document_id</code>, the input <code>text</code>, <code>base_score</code>, <code>adapted_score</code>, and <code>score_delta</code> (adapted − base).</p></section>
+        <section class="tab-panel" id="explain" aria-labelledby="tab-explain"><div class="panel-intro"><h3>See what changed</h3><p>Continue in the same Python session after “Rank text.” Inspect vocabulary concepts and the full modulation vectors, then save an HTML explanation.</p></div><div class="code-window"><div class="code-head"><span>Python · explain a pair</span><button type="button" data-copy-target="code-explain" aria-label="Copy Python · explain a pair" hidden>Copy</button></div><pre tabindex="0" aria-label="Python · explain a pair"><code id="code-explain" data-example="python"># Continue after the ranking example.
+from pathlib import Path
 
-print(scores)</code></pre>
-            </div>
+explanation = adapter.explain(
+    query=CLAIM,
+    document=DOCUMENTS[&quot;27768226&quot;],
+    top_tokens=5,
+)
+print(explanation.query_tokens)
+print(explanation.document_tokens)
+print(len(explanation.query_modulation))
+print(len(explanation.document_modulation))
 
-            <div class="tab-panel" id="train" role="tabpanel" aria-labelledby="tab-train" tabindex="0" hidden>
-              <pre><code># Full training and evaluation flow
-python -m imrnns cache \
+Path(&quot;imrnns-explanation.html&quot;).write_text(
+    explanation.to_html(), encoding=&quot;utf-8&quot;,
+)</code></pre></div><p class="panel-note">Observed vocabulary concepts include <code>access</code> and <code>citation</code>; query concepts also include <code>bibliography</code> and <code>author</code>. These labels approximate vector directions and may include fragments. <code>explain()</code> uses one pair; its adapted score can differ from <code>rank()</code>, which aggregates candidate feedback.</p></section>
+        <section class="tab-panel" id="embeddings" aria-labelledby="tab-embeddings"><div class="panel-intro"><h3>Bring your existing vectors</h3><p>Continue after “Rank text.” This example encodes the same inputs to demonstrate integration with a vector store. <code>rank_embeddings()</code> accepts NumPy arrays, PyTorch tensors, or numeric sequences.</p></div><div class="code-window"><div class="code-head"><span>Python · rank existing embeddings</span><button type="button" data-copy-target="code-embeddings" aria-label="Copy Python · rank existing embeddings" hidden>Copy</button></div><pre tabindex="0" aria-label="Python · rank existing embeddings"><code id="code-embeddings" data-example="python"># Use the same CLAIM and DOCUMENTS as above.
+from sentence_transformers import SentenceTransformer
+
+BASE_MODEL = &quot;sentence-transformers/all-MiniLM-L6-v2&quot;
+BASE_REVISION = (
+    &quot;c9745ed1d9f207416be6d2e6f8de32d1f16199bf&quot;
+)
+encoder = SentenceTransformer(
+    BASE_MODEL, revision=BASE_REVISION, device=&quot;cpu&quot;,
+)
+query_vector = encoder.encode(CLAIM)
+document_vectors = encoder.encode(
+    list(DOCUMENTS.values()),
+)
+vector_adapter = IMRNNAdapter.from_pretrained(
+    encoder=&quot;minilm&quot;, dataset=&quot;scifact&quot;,
+    load_encoder=False, device=&quot;cpu&quot;,
+)
+vector_results = vector_adapter.rank_embeddings(
+    query_embedding=query_vector,
+    document_embeddings=document_vectors,
+    document_ids=list(DOCUMENTS),
+    top_k=3,
+)
+print([r.document_id for r in vector_results])</code></pre></div><p class="panel-note">Expected order: <code>['27768226', '38180456', '16979690']</code>. Use the checkpoint’s <strong>exact base encoder, revision, prefixes, and 384 dimensions</strong>. Equal dimensions alone do not make another encoder compatible. In production, supply cached document vectors and encode each new query with that same encoder.</p></section>
+      </div>
+      <div class="checkpoint-section" id="checkpoints"><div class="section-head compact"><div><p class="eyebrow">Checkpoint inventory</p><h3>One official, ready-to-use adapter.</h3></div><a href="https://huggingface.co/yashsaxena21/IMRNNs/tree/main/checkpoints/validated/minilm">Browse released files ↗</a></div><div class="checkpoint-card"><div><span class="release-tag">Available</span><h3>MiniLM–SciFact</h3><p><code>all-MiniLM-L6-v2</code> · 384-dimensional embeddings</p></div><a class="button button-secondary" href="https://huggingface.co/yashsaxena21/IMRNNs">Model card ↗</a></div><p class="small-text">Built-in aliases <code>e5</code> (1024 dimensions) and <code>mpnet</code> (768 dimensions) support caching and training your own adapters. They do not have official ready-to-use checkpoints in this release.</p>
+      <details class="disclosure"><summary>Explicit download, local loading &amp; offline use</summary><div class="code-window"><div class="code-head"><span>Terminal · download weights</span><button type="button" data-copy-target="code-download" aria-label="Copy Terminal · download weights" hidden>Copy</button></div><pre tabindex="0" aria-label="Terminal · download weights"><code id="code-download" data-example="shell">imrnns download --encoder minilm --dataset scifact</code></pre></div><div class="code-window"><div class="code-head"><span>Python · load local and cached files</span><button type="button" data-copy-target="code-local" aria-label="Copy Python · load local and cached files" hidden>Copy</button></div><pre tabindex="0" aria-label="Python · load local and cached files"><code id="code-local" data-example="python"># Continue in the same Python session.
+from imrnns import download_checkpoint
+
+# Downloads the weights; returns their local path.
+downloaded = download_checkpoint(
+    encoder=&quot;minilm&quot;, dataset=&quot;scifact&quot;,
+)
+local_adapter = IMRNNAdapter.from_checkpoint(
+    downloaded.checkpoint_path,
+    encoder=&quot;minilm&quot;, device=&quot;cpu&quot;,
+)
+# After one online load, reuse cached model files.
+offline_adapter = IMRNNAdapter.from_pretrained(
+    encoder=&quot;minilm&quot;, dataset=&quot;scifact&quot;,
+    local_files_only=True, device=&quot;cpu&quot;,
+)</code></pre></div><p>Pass an immutable Hugging Face commit hash as <code>revision=</code> to pin the adapter download. If you set a custom <code>cache_dir=</code>, reuse it with <code>local_files_only=True</code>. Populate both the adapter and encoder caches online before going offline. <a href="https://github.com/YashSaxena21/IMRNNs#checkpoint-loading">Complete loading guide ↗</a></p></details>
+      <details class="disclosure"><summary>Community models &amp; pinned revisions</summary><p>Browse the <a href="https://huggingface.co/yashsaxena21/IMRNNs/tree/main/community">community directory</a>. Copy the loading example printed by an upload: it supplies <code>repo_id</code>, <code>filename="community/…/model.pt"</code>, and the exact <code>revision</code>. The checkpoint records its base encoder configuration. Before acceptance, use the uploaded revision rather than the main branch. <a href="https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md#load-a-contributed-model">Community loading instructions ↗</a></p></details></div>
+    </div></section>
+
+    <section class="section container reveal" id="training">
+      <div class="section-head"><div><p class="eyebrow">05 / Training &amp; contribution</p><h2>Adapt it to your domain.<br />Share what you build.</h2></div><p>Cache once, train lightweight adapters, and evaluate against your frozen retriever. Version 0.3.0 adds a direct model submission workflow.</p></div>
+      <div class="code-window"><div class="code-head"><span>Terminal · training dependencies</span><button type="button" data-copy-target="code-extras" aria-label="Copy Terminal · training dependencies" hidden>Copy</button></div><pre tabindex="0" aria-label="Terminal · training dependencies"><code id="code-extras" data-example="install">python -m pip install &quot;imrnns[train,eval]==0.3.0&quot;</code></pre></div>
+      <details class="disclosure" open><summary>Cache → train → evaluate</summary><p>Run these commands in order to cache SciFact embeddings, train an adapter, and evaluate the saved checkpoint.</p><div class="code-window"><div class="code-head"><span>Terminal · training pipeline</span><button type="button" data-copy-target="code-pipeline" aria-label="Copy Terminal · training pipeline" hidden>Copy</button></div><pre tabindex="0" aria-label="Terminal · training pipeline"><code id="code-pipeline" data-example="shell">imrnns cache \
+  --encoder minilm --dataset scifact \
+  --datasets-dir ./datasets \
+  --cache-dir ./cache/minilm-scifact \
+  --device cpu
+
+imrnns train \
+  --encoder minilm --dataset scifact \
+  --datasets-dir ./datasets \
+  --cache-dir ./cache/minilm-scifact \
+  --output-dir ./checkpoints \
+  --device cpu
+
+imrnns evaluate \
+  --encoder minilm --dataset scifact \
+  --datasets-dir ./datasets \
+  --cache-dir ./cache/minilm-scifact \
+  --checkpoint \
+  ./checkpoints/imrnns-minilm-scifact.pt \
+  --device cpu</code></pre></div><p>Evaluation reports base metrics, adapted metrics, and deltas. <code>beats_base_all_metrics</code> is true only when every adapted metric strictly improves. <a href="https://github.com/YashSaxena21/IMRNNs#training-and-evaluation">Training settings &amp; full CLI reference ↗</a></p></details>
+      <details class="disclosure"><summary>Train on your own BEIR-format dataset</summary><p>Use <code>--dataset-path ./my_dataset</code> for local data. The directory must contain <code>corpus.jsonl</code>, <code>queries.jsonl</code>, and <code>qrels/train.tsv</code> and <code>qrels/test.tsv</code> with <code>query-id</code>, <code>corpus-id</code>, and <code>score</code> columns.</p><div class="code-window"><div class="code-head"><span>Terminal · local dataset</span><button type="button" data-copy-target="code-custom" aria-label="Copy Terminal · local dataset" hidden>Copy</button></div><pre tabindex="0" aria-label="Terminal · local dataset"><code id="code-custom" data-example="shell">imrnns run \
   --encoder minilm \
-  --dataset webis-touche2020 \
-  --datasets-dir /path/to/datasets \
-  --output-dir /path/to/cache_mini_webis-touche2020
+  --dataset-path ./my_dataset \
+  --cache-dir ./cache/my-dataset \
+  --output-dir ./checkpoints \
+  --device cpu</code></pre></div><p><a href="https://github.com/YashSaxena21/IMRNNs#custom-datasets">Required BEIR layout and example records ↗</a> · <a href="https://github.com/YashSaxena21/IMRNNs#encoders">Custom encoder names, dimensions, revisions &amp; prefixes ↗</a></p></details>
+      <div class="contribution-grid"><div><span class="eyebrow">New in 0.3.0</span><h3>From checkpoint to contribution.</h3><ol class="contribution-steps"><li><strong>Preview locally.</strong> The dry run checks the checkpoint and planned metadata without authentication or network access.</li><li><strong>Authenticate &amp; submit.</strong> Create a Hugging Face account and write token. The first interactive upload prompts for login; <code>hf auth login</code> also works. Automated jobs can use <code>HF_TOKEN</code> and <code>--no-input</code>.</li><li><strong>Follow the review.</strong> Upload creates a Hugging Face pull request with weights, attribution, metadata, and a generated model card. The command prints the submission URL and revision-pinned loading example. Maintainers review it before it joins the community directory.</li></ol><p>Community models retain their stated licenses and contributor credit. Acceptance does not make a model the default release.</p><a href="https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div><div><div class="code-window"><div class="code-head"><span>Terminal · preview submission</span><button type="button" data-copy-target="code-preview" aria-label="Copy Terminal · preview submission" hidden>Copy</button></div><pre tabindex="0" aria-label="Terminal · preview submission"><code id="code-preview" data-example="shell">imrnns upload \
+  ./checkpoints/imrnns-minilm-scifact.pt \
+  --dry-run</code></pre></div><div class="code-window"><div class="code-head"><span>Terminal · submit for review</span><button type="button" data-copy-target="code-upload" aria-label="Copy Terminal · submit for review" hidden>Copy</button></div><pre tabindex="0" aria-label="Terminal · submit for review"><code id="code-upload" data-example="shell">imrnns upload \
+  ./checkpoints/imrnns-minilm-scifact.pt</code></pre></div><p class="small-text">If an upload fails, your trained checkpoint remains saved. Retry <code>imrnns upload</code> with the same file; no retraining is needed.</p></div></div>
+      <details class="disclosure"><summary>Train, evaluate &amp; submit in one command</summary><div class="code-window"><div class="code-head"><span>Terminal · end-to-end contribution</span><button type="button" data-copy-target="code-run-upload" aria-label="Copy Terminal · end-to-end contribution" hidden>Copy</button></div><pre tabindex="0" aria-label="Terminal · end-to-end contribution"><code id="code-run-upload" data-example="shell">imrnns run \
+  --encoder minilm --dataset scifact \
+  --datasets-dir ./datasets \
+  --cache-dir ./cache/minilm-scifact \
+  --output-dir ./checkpoints \
+  --device cpu --upload</code></pre></div><p>You can also add <code>--upload</code> to <code>imrnns train</code> when using a prepared compatible cache. <code>--name</code>, <code>--json</code>, and license options are documented in the contribution guide.</p></details>
+    </section>
 
-python -m imrnns train \
-  --encoder minilm \
-  --dataset webis-touche2020 \
-  --cache-dir /path/to/cache_mini_webis-touche2020 \
-  --datasets-dir /path/to/datasets \
-  --output-dir /path/to/artifacts
+    <section class="section section-tinted" id="paper"><div class="container">
+      <div class="section-head"><div><p class="eyebrow">06 / Publication</p><h2>The paper &amp; the people.</h2></div><p>Findings of EACL 2026<br />March 2026 · pages 6324–6337</p></div>
+      <div class="publication-card"><div class="venue-logo"><img src="./assets/eacl2026-logo.png" alt="EACL 2026" width="280" height="77" loading="lazy" /></div><div><span class="eyebrow">Published research</span><h3>IMRNNs: An Efficient Method for Interpretable Dense Retrieval via Embedding Modulation</h3><p>Yash Saxena · Ankur Padia · Kalpa Gunaratna · Manas Gaur</p><div class="actions"><a class="button button-primary" href="https://aclanthology.org/2026.findings-eacl.333/">ACL Anthology ↗</a><a class="button button-secondary" href="https://aclanthology.org/2026.findings-eacl.333.pdf">Download PDF</a><a class="text-link" href="https://doi.org/10.18653/v1/2026.findings-eacl.333">DOI ↗</a><a class="text-link" href="https://arxiv.org/abs/2601.20084">arXiv preprint ↗</a></div></div></div>
+      <div class="citation-shell"><div class="code-head"><h3>Cite the published paper</h3><button type="button" data-copy-target="citation-bibtex" hidden>Copy BibTeX</button></div><pre tabindex="0" aria-label="Published paper BibTeX"><code id="citation-bibtex">@inproceedings{saxena-etal-2026-imrnns,
+  title = &quot;{IMRNN}s: An Efficient Method for Interpretable Dense Retrieval via Embedding Modulation&quot;,
+  author = &quot;Saxena, Yash and Padia, Ankur and Gunaratna, Kalpa and Gaur, Manas&quot;,
+  editor = &quot;Demberg, Vera and Inui, Kentaro and Marquez, Llu{\&#x27;i}s&quot;,
+  booktitle = &quot;Findings of the {A}ssociation for {C}omputational {L}inguistics: {EACL} 2026&quot;,
+  month = mar,
+  year = &quot;2026&quot;,
+  address = &quot;Rabat, Morocco&quot;,
+  publisher = &quot;Association for Computational Linguistics&quot;,
+  url = &quot;https://aclanthology.org/2026.findings-eacl.333/&quot;,
+  doi = &quot;10.18653/v1/2026.findings-eacl.333&quot;,
+  pages = &quot;6324--6337&quot;,
+  ISBN = &quot;979-8-89176-386-9&quot;
+}</code></pre><a class="citation-download" href="./assets/citation.bib" download>Download .bib ↓</a></div>
+      <div class="author-grid">
+        <a class="author-card" href="https://yashsaxena21.github.io/Portfolio/"><img src="./assets/yash-portrait.webp" alt="Yash Saxena" width="80" height="80" loading="lazy" /><div><h3>Yash Saxena</h3><p>PhD student in Computer Science<br />UMBC · KAI² Lab</p></div></a>
+        <a class="author-card" href="https://ebiquity.umbc.edu/person/html/Ankur/Padia"><img src="./assets/ankur-padia.webp" alt="Ankur Padia" width="80" height="80" loading="lazy" /><div><h3>Ankur Padia</h3><p>Director, Liberty Mutual Insurance<br />Paper affiliation: UMBC</p></div></a>
+        <a class="author-card" href="https://www.linkedin.com/in/kalpagunaratna/"><img src="./assets/kalpa-gunaratna.webp" alt="Kalpa Gunaratna" width="80" height="80" loading="lazy" /><div><h3>Kalpa Gunaratna</h3><p>Independent Researcher<br />San Jose, California</p></div></a>
+        <a class="author-card" href="https://manasgaur.github.io/"><img src="./assets/manas-gaur.webp" alt="Manas Gaur" width="80" height="80" loading="lazy" /><div><h3>Manas Gaur</h3><p>Assistant Professor, CSEE<br />UMBC · KAI² Lab</p></div></a>
+      </div>
+      <div class="research-note"><span class="eyebrow">Part of a broader research direction</span><h3>Making knowledge flow inspectable.</h3><p>Within Yash’s IKnowFlow research, IMRNNs addresses interpretable retrieval: inspecting how query–document interactions select evidence before it reaches a language model. It connects to work on explainable evidence selection, grounded attribution, and auditable knowledge flow.</p><a href="https://yashsaxena21.github.io/Portfolio/publications.html#publication-imrnns">IMRNNs publication entry ↗</a> <a href="https://yashsaxena21.github.io/Portfolio/research.html">Explore IKnowFlow ↗</a></div>
+      <div class="logo-groups"><div><span class="eyebrow">Research affiliations</span><div class="logo-row"><a class="logo-tile logo-umbc" href="https://umbc.edu/"><img src="./assets/umbc-shield.png" alt="UMBC" width="72" height="72" loading="lazy" /></a><a class="logo-tile" href="https://kai2.umbc.edu/"><img src="./assets/kai2-logo.jpg" alt="KAI² Lab" width="72" height="72" loading="lazy" /></a></div></div><div><span class="eyebrow">Publication venue</span><div class="logo-row"><a class="logo-tile logo-wide" href="https://aclanthology.org/2026.findings-eacl.333/"><img src="./assets/eacl2026-logo.png" alt="Findings of EACL 2026" width="204" height="56" loading="lazy" /></a></div></div><div><span class="eyebrow">Code &amp; model hosting</span><div class="logo-row"><a class="hosting-link" href="https://github.com/YashSaxena21/IMRNNs"><img class="github-icon" src="./assets/github-mark.svg" alt="" width="22" height="22" loading="lazy" />GitHub</a><a class="hosting-link" href="https://huggingface.co/yashsaxena21/IMRNNs"><img src="./assets/hf-logo.svg" alt="" width="26" height="26" loading="lazy" />Hugging Face</a></div></div></div>
+    </div></section>
 
-python -m imrnns evaluate \
-  --encoder minilm \
-  --dataset webis-touche2020 \
-  --cache-dir /path/to/cache_mini_webis-touche2020 \
-  --datasets-dir /path/to/datasets \
-  --checkpoint /path/to/artifacts/imrnns-minilm-webis-touche2020.pt \
-  --k 10</code></pre>
-            </div>
-
-            <div class="tab-panel" id="custom" role="tabpanel" aria-labelledby="tab-custom" tabindex="0" hidden>
-              <pre><code># Attach IMRNNs to any custom dense retriever
-python -m imrnns run \
-  --encoder-model-name my-org/my-retriever \
-  --embedding-dim 768 \
-  --query-prefix "query: " \
-  --passage-prefix "passage: " \
-  --dataset my-dataset \
-  --datasets-dir /path/to/datasets \
-  --cache-dir /path/to/cache_my_retriever \
-  --output-dir /path/to/artifacts \
-  --k 10</code></pre>
-            </div>
-          </div>
-        </section>
-
-        <!-- ── Ecosystem ── -->
-        <section class="band band-ecosystem reveal" id="ecosystem">
-          <div class="section-head">
-            <p class="eyebrow">Ecosystem</p>
-            <h2>Paper, package, checkpoints</h2>
-          </div>
-          <div class="link-grid">
-            <a class="link-card glass" href="https://github.com/YashSaxena21/IMRNNs" target="_blank" rel="noopener noreferrer">
-              <div class="link-card-head">
-                <img class="link-card-logo" src="./assets/github-mark.svg" alt="" aria-hidden="true" />
-                <span class="link-card-tag">Code</span>
-              </div>
-              <h3>GitHub Repository</h3>
-              <p>Source code, CLI, baseline comparisons, and end-to-end workflow for caching, training, and evaluation.</p>
-              <span class="link-arrow">→</span>
-            </a>
-            <a class="link-card glass" href="https://huggingface.co/yashsaxena21/IMRNNs" target="_blank" rel="noopener noreferrer">
-              <div class="link-card-head">
-                <img class="link-card-logo" src="./assets/hf-logo.svg" alt="" aria-hidden="true" />
-                <span class="link-card-tag">Checkpoints</span>
-              </div>
-              <h3>Hugging Face Release</h3>
-              <p>Released adapter checkpoints, public model card, and examples for rapid adoption across retrieval tasks.</p>
-              <span class="link-arrow">→</span>
-            </a>
-            <a class="link-card glass" href="https://arxiv.org/abs/2601.20084" target="_blank" rel="noopener noreferrer">
-              <div class="link-card-head">
-                <img class="link-card-logo link-card-logo-wide" src="./assets/eacl2026-logo.png" alt="" aria-hidden="true" />
-                <span class="link-card-tag">EACL 2026</span>
-              </div>
-              <h3>Research Paper</h3>
-              <p>Complete method, training setup, interpretability formulation, and BEIR benchmark results.</p>
-              <span class="link-arrow">→</span>
-            </a>
-            <a class="link-card glass" href="https://kai2.umbc.edu/" target="_blank" rel="noopener noreferrer">
-              <div class="link-card-head">
-                <img class="link-card-logo" src="./assets/kai2-logo.jpg" alt="" aria-hidden="true" />
-                <span class="link-card-tag">Lab</span>
-              </div>
-              <h3>KAI2 Lab · UMBC</h3>
-              <p>Research lab context and broader work on AI systems, knowledge-aware intelligence, and interpretability.</p>
-              <span class="link-arrow">→</span>
-            </a>
-          </div>
-        </section>
-
-      </main>
-
-      <!-- ── Footer ── -->
-      <footer class="footer">
-        <div class="footer-brand">
-          <img class="footer-logo" src="./assets/imrnns-given-icon-tight.png" alt="" aria-hidden="true" />
-          <div>
-            <strong>IMRNNs</strong>
-            <span>Interpretable dense retrieval adapters · arXiv 2601.20084</span>
-          </div>
-        </div>
-        <div class="footer-links">
-          <a href="https://github.com/YashSaxena21/IMRNNs" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://huggingface.co/yashsaxena21/IMRNNs" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          <a href="https://arxiv.org/abs/2601.20084" target="_blank" rel="noopener noreferrer">Paper</a>
-          <a href="https://yashsaxena21.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a>
-        </div>
-      </footer>
-
-    </div>
-    <script src="./script.js"></script>
-  </body>
+    <section class="section container reveal" id="ecosystem">
+      <div class="section-head"><div><p class="eyebrow">07 / Resources &amp; support</p><h2>Keep building.</h2></div><p>Documentation, releases, and a clear route when something needs attention.</p></div>
+      <div class="resource-grid">
+        <a class="resource-card" href="https://pypi.org/project/imrnns/0.3.0/"><span class="eyebrow">Package</span><h3>Install from PyPI <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M4 4h8v8" /></svg></h3><p>The published 0.3.0 package, dependencies, and Python compatibility.</p></a>
+        <a class="resource-card" href="https://github.com/YashSaxena21/IMRNNs#readme"><span class="eyebrow">Documentation</span><h3>Complete usage guide <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M4 4h8v8" /></svg></h3><p>Python API, command reference, checkpoint loading, training, and local data.</p></a>
+        <a class="resource-card" href="https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md"><span class="eyebrow">Contribute</span><h3>Share a model <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M4 4h8v8" /></svg></h3><p>Authentication, upload previews, licensing, and maintainer review.</p></a>
+        <a class="resource-card" href="https://huggingface.co/yashsaxena21/IMRNNs/tree/main/community"><span class="eyebrow">Models</span><h3>Community directory <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M4 4h8v8" /></svg></h3><p>Contributed adapters with their model cards, base encoders, and credit.</p></a>
+        <a class="resource-card" href="https://github.com/YashSaxena21/IMRNNs/issues"><span class="eyebrow">Support</span><h3>Report a problem <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M4 4h8v8" /></svg></h3><p>Installation trouble, incompatible embeddings, failed uploads, and bug reports.</p></a>
+        <a class="resource-card" href="https://github.com/YashSaxena21/IMRNNs/releases"><span class="eyebrow">Release history</span><h3>What changed <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M4 4h8v8" /></svg></h3><p>Version history and published releases. See the changelog for 0.3.0 details.</p></a>
+      </div>
+      <div class="support-block"><h3>Troubleshooting</h3><details class="disclosure"><summary>Installation or first-use downloads fail</summary><p>Use a fresh Python 3.10–3.12 environment and the pinned installation command above. Training and evaluation require <code>imrnns[train,eval]</code>. First use needs access to Hugging Face for the encoder and adapter weights. For an offline machine, first populate the caches online. <a href="https://github.com/YashSaxena21/IMRNNs#troubleshooting">Troubleshooting guide ↗</a></p></details><details class="disclosure"><summary>Embeddings or a cache are incompatible</summary><p>Match the checkpoint’s encoder, revision, prefixes, and embedding dimension. MiniLM–SciFact requires 384-dimensional all-MiniLM-L6-v2 vectors; vectors from another model cannot be substituted just because their dimensions match. Rebuild training caches when the dataset, revision, seed, or negative count changes.</p></details><details class="disclosure"><summary>An upload fails or a model is still under review</summary><p>Check your Hugging Face write token with <code>hf auth login</code>, then retry <code>imrnns upload</code> with the saved file. To load a submission before acceptance, use the exact filename and revision printed by the command. <a href="https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md">Upload and review help ↗</a></p></details><p class="small-text">For a bug report, include the package and Python versions, command, error message, and a small reproducible example. <a href="https://github.com/YashSaxena21/IMRNNs/issues">Open a GitHub issue ↗</a></p></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="#hero">IMRNNs<span aria-hidden="true"> ↗</span></a><p>Interpretable dense retrieval · Findings of EACL 2026</p></div><nav aria-label="Footer"><a href="https://aclanthology.org/2026.findings-eacl.333/">Paper</a><a href="https://github.com/YashSaxena21/IMRNNs">GitHub</a><a href="https://pypi.org/project/imrnns/0.3.0/">PyPI</a><a href="https://github.com/YashSaxena21/IMRNNs/blob/main/LICENSE">License</a><a href="https://github.com/YashSaxena21/IMRNNs/blob/main/ATTRIBUTION.md">Attribution</a><a href="https://yashsaxena21.github.io/Portfolio/">Portfolio ↗</a></nav></div></footer>
+  <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+</body>
 </html>

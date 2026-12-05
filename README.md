@@ -1,123 +1,85 @@
-# IMRNNs Website
+# IMRNNs project website
 
-<p align="center">
-  <img src="./assets/imrnns-given-wordmark-header.png" alt="IMRNNs" width="520" />
-</p>
+The static project site for **IMRNNs: An Efficient Method for Interpretable Dense Retrieval via Embedding Modulation**, published in **Findings of EACL 2026**, March 2026, pages 6324–6337.
 
-<p align="center">
-  Official project website for <strong>Interpretable Modular Retrieval Neural Networks (IMRNNs)</strong>
-  <br />
-  EACL 2026 · Paper · Code · Checkpoints · Interactive method visualization
-</p>
+[Live website](https://yashsaxena21.github.io/IMRNNs-web/) · [Published paper](https://aclanthology.org/2026.findings-eacl.333/) · [PDF](https://aclanthology.org/2026.findings-eacl.333.pdf) · [DOI](https://doi.org/10.18653/v1/2026.findings-eacl.333) · [PyPI 0.3.0](https://pypi.org/project/imrnns/0.3.0/) · [Code and documentation](https://github.com/YashSaxena21/IMRNNs) · [Model repository](https://huggingface.co/yashsaxena21/IMRNNs) · [Portfolio](https://yashsaxena21.github.io/Portfolio/)
 
-<p align="center">
-  <a href="https://yashsaxena21.github.io/IMRNNs-web/">Live Website</a> ·
-  <a href="https://github.com/YashSaxena21/IMRNNs">GitHub Codebase</a> ·
-  <a href="https://huggingface.co/yashsaxena21/IMRNNs">Hugging Face</a> ·
-  <a href="https://arxiv.org/abs/2601.20084">Paper</a>
-</p>
+## Preview
 
-<p align="center">
-  <img src="./assets/imrnns-given-icon-tight.png" alt="IMRNNs mark" width="76" />
-</p>
-
-## Live Site
-
-The public website is live at:
-
-- `https://yashsaxena21.github.io/IMRNNs-web/`
-
-This site presents the IMRNNs paper, method overview, usage entry points, project links, and an interactive visualization of embedding modulation.
-
-## What This Repository Contains
-
-- The static website for IMRNNs
-- Branding and logo assets used by the live site
-- The interactive method visualization
-- Public entry points to the paper, GitHub implementation, and Hugging Face checkpoints
-
-## Project Links
-
-- Website: `https://yashsaxena21.github.io/IMRNNs-web/`
-- Main code repository: `https://github.com/YashSaxena21/IMRNNs`
-- Hugging Face release: `https://huggingface.co/yashsaxena21/IMRNNs`
-- Paper: `https://arxiv.org/abs/2601.20084`
-- Portfolio: `https://yashsaxena21.github.io/Portfolio/`
-
-## Site Highlights
-
-- Hero section with the full IMRNNs expansion and project summary
-- Interactive visualization of query-document modulation in embedding space
-- Paper section with a copyable BibTeX citation
-- Usage section for quick start, training, and custom retriever workflows
-- Ecosystem links to code, checkpoints, paper, and lab context
-
-## Visual Identity
-
-The site uses the official project and affiliation marks shown below.
-
-<p>
-  <img src="./assets/imrnns-given-wordmark-header.png" alt="IMRNNs wordmark" height="46" />
-  &nbsp;&nbsp;
-  <img src="./assets/imrnns-given-icon-tight.png" alt="IMRNNs mark" height="46" />
-  &nbsp;&nbsp;
-  <img src="./assets/umbc-shield.png" alt="UMBC shield" height="46" />
-  &nbsp;&nbsp;
-  <img src="./assets/kai2-logo.jpg" alt="KAI2 Lab" height="46" />
-  &nbsp;&nbsp;
-  <img src="./assets/hf-logo.svg" alt="Hugging Face" height="46" />
-  &nbsp;&nbsp;
-  <img src="./assets/eacl2026-logo.png" alt="EACL 2026" height="46" />
-</p>
-
-## Repository Layout
-
-```text
-IMRNNs-web/
-├── index.html
-├── styles.css
-├── script.js
-└── assets/
-```
-
-- `index.html`: page structure, metadata, and content
-- `styles.css`: full visual system, responsive layout, and animation styling
-- `script.js`: tabs, interactive visualization, copy-to-clipboard, and motion controls
-- `assets/`: logos, portraits, social card, and supporting site assets
-
-## Local Preview
+No build step or production JavaScript dependencies are needed. Serve this directory:
 
 ```bash
-cd IMRNNs-web
 python3 -m http.server 8000
 ```
 
-Then open:
+Open <http://localhost:8000>. GitHub Pages serves the same files directly.
 
-- `http://localhost:8000`
+## Content and interaction
 
-## Deployment
+The Python examples target the published `imrnns==0.3.0` package and the official 384-dimensional MiniLM–SciFact adapter. Ranking, explanation, and embedding integration share SciFact claim 130 and the same three official document titles. Expected pairwise output is separate from the full 300-query checkpoint evaluation and the paper's seven-benchmark aggregate gains.
 
-This repository is deployed with GitHub Pages and does not require a build step.
+The canvas illustrates the modulation stages from Figure 1 with schematic positions and movement. It supports manual steps, pausing, reduced motion, and suspends rendering off screen or in background tabs. All content and usage panels remain visible without JavaScript. With JavaScript, tabs support Left/Right/Home/End keys and copy buttons announce status.
 
-To redeploy from GitHub:
+The `theme` localStorage key stores `light` or `dark`; the system preference is used when no preference is saved. Storage access failures are handled.
 
-1. Push changes to `main`.
-2. Open `Settings -> Pages`.
-3. Set `Source` to `Deploy from a branch`.
-4. Select `main` and `/ (root)`.
+## Verification
+
+Install the development tools and Chromium:
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Browser checks cover 1440, 768, 390, and 320px widths in both themes, WCAG A/AA checks with axe, sticky-header offsets, code width, keyboard tabs, clipboard output, theme persistence, manual illustration controls, off-screen rendering, reduced motion, denied storage, missing observers, and JavaScript-disabled content.
+
+Run the documentation checks using **Python 3.10–3.12**:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-checks.txt
+python scripts/check_examples.py
+python scripts/check_links.py --strict
+```
+
+`check_examples.py` extracts the actual displayed code from `index.html` and executes it against the installed PyPI release. It verifies the ranking and scores, explanation vectors and HTML export, equivalent embedding rankings, local and offline loads, and an upload dry run. Training and submission commands are parsed by the release's actual CLI, including consistent cache/output paths; the check does not run full training or submit a model publicly. First execution downloads the public encoder and adapter and can take several minutes.
+
+`check_links.py` checks local files, unique IDs, internal anchors, citation metadata, structured publication data, and external targets. It also verifies linked GitHub Markdown headings and the portfolio publication anchor. `--local` runs the deterministic offline subset. Without `--strict`, remote 403/429 access restrictions are reported as unverified rather than being classified as broken links.
+
+The same checks run in `.github/workflows/website-checks.yml` on pushes, pull requests, and manual dispatch. External checks require access to the linked public services.
+
+## Files and assets
+
+- `index.html`: content, copyable examples, scholarly metadata, and JSON-LD.
+- `styles.css`: light/dark themes, responsive layout, and progressive reveal styling.
+- `script.js`: theme, accessible tabs, clipboard, and schematic lifecycle.
+- `assets/`: optimized logos, 192px WebP portraits, published BibTeX, and raster sharing card.
+- `scripts/`: displayed-code/link checks and a reproducible social-card renderer.
+- `tests/`: browser and accessibility checks.
+
+Portraits are served in WebP. Institution and venue logos use white clear-space panels for legibility in both themes. Third-party marks remain their owners' property. See [asset sources](assets/README.md).
+
+To regenerate the 1200×630 PNG sharing image after a branding change:
+
+```bash
+node scripts/render_social_card.js
+```
 
 ## Citation
 
-If you use IMRNNs, cite:
+The website and [downloadable BibTeX](assets/citation.bib) use the published ACL citation. The primary paper destination is ACL Anthology; arXiv remains an additional preprint link.
 
 ```bibtex
-@misc{saxena2026imrnns,
-  title={IMRNNs: An Efficient Method for Interpretable Dense Retrieval via Embedding Modulation},
-  author={Yash Saxena and Ankur Padia and Kalpa Gunaratna and Manas Gaur},
-  year={2026},
-  eprint={2601.20084},
-  archivePrefix={arXiv},
-  note={Accepted to EACL 2026}
+@inproceedings{saxena-etal-2026-imrnns,
+  title = {{IMRNN}s: An Efficient Method for Interpretable Dense Retrieval via Embedding Modulation},
+  author = {Saxena, Yash and Padia, Ankur and Gunaratna, Kalpa and Gaur, Manas},
+  booktitle = {Findings of the Association for Computational Linguistics: EACL 2026},
+  month = mar,
+  year = {2026},
+  pages = {6324--6337},
+  doi = {10.18653/v1/2026.findings-eacl.333},
+  url = {https://aclanthology.org/2026.findings-eacl.333/}
 }
 ```

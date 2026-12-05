@@ -1,93 +1,125 @@
-/* ------------------------------------------------------------------------
-   IMRNNs - script.js
-   Canvas-based embedding modulation visualisation + tabs + scroll reveal
-   ------------------------------------------------------------------------ */
+/* Progressive enhancement: all content and examples work as a static document. */
+const root = document.documentElement;
+const colorQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const themeToggle = document.getElementById('theme-toggle');
+let explicitTheme = root.dataset.theme || null;
 
-/* ── Tab system ── */
-const tabs   = Array.from(document.querySelectorAll('.tab'));
-const panels = Array.from(document.querySelectorAll('.tab-panel'));
-
-function activateTab(nextTab) {
-  tabs.forEach(tab => {
-    const isActive = tab === nextTab;
-    tab.classList.toggle('active', isActive);
-    tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
-    tab.tabIndex = isActive ? 0 : -1;
-  });
-
-  panels.forEach(panel => {
-    const isActive = panel.id === nextTab.dataset.tab;
-    panel.classList.toggle('active', isActive);
-    panel.hidden = !isActive;
-  });
+function currentTheme() {
+  return explicitTheme || (colorQuery.matches ? 'dark' : 'light');
 }
-
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => activateTab(tab));
-  tab.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') {
-      return;
-    }
-
-    event.preventDefault();
-
-    let nextIndex = index;
-    if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-    if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
-    if (event.key === 'Home') nextIndex = 0;
-    if (event.key === 'End') nextIndex = tabs.length - 1;
-
-    tabs[nextIndex].focus();
-    activateTab(tabs[nextIndex]);
-  });
+function syncTheme() {
+  if (explicitTheme) root.dataset.theme = explicitTheme;
+  else delete root.dataset.theme;
+  const dark = currentTheme() === 'dark';
+  themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+  document.getElementById('theme-symbol').innerHTML = dark
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg>';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#0a0e1a' : '#fafbfd';
+  window.dispatchEvent(new Event('themechange'));
+}
+themeToggle.hidden = false;
+syncTheme();
+themeToggle.addEventListener('click', () => {
+  explicitTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', explicitTheme); } catch (_) { /* Use session preference. */ }
+  syncTheme();
+});
+colorQuery.addEventListener('change', syncTheme);
+window.addEventListener('storage', event => {
+  if (event.key === 'theme' || event.key === null) {
+    explicitTheme = event.newValue === 'dark' || event.newValue === 'light' ? event.newValue : null;
+    syncTheme();
+  }
 });
 
-Array.from(document.querySelectorAll('[data-copy-target]')).forEach(button => {
+/* Accessible tabs; without JavaScript every panel remains visible. */
+const tabs = Array.from(document.querySelectorAll('.tab'));
+const panels = Array.from(document.querySelectorAll('.tab-panel'));
+const tabNav = document.getElementById('usage-tabs');
+function activateTab(nextTab) {
+  tabs.forEach(tab => {
+    const active = tab === nextTab;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+  });
+  panels.forEach(panel => { panel.hidden = panel.id !== nextTab.dataset.tab; });
+}
+if (tabs.length) {
+  tabNav.setAttribute('role', 'tablist');
+  tabs.forEach((tab, index) => {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', tab.dataset.tab);
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].tabIndex = 0;
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', event => {
+      let nextIndex;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = tabs.length - 1;
+      if (nextIndex === undefined) return;
+      event.preventDefault();
+      tabs[nextIndex].focus();
+      activateTab(tabs[nextIndex]);
+    });
+  });
+  activateTab(tabs[0]);
+  tabNav.hidden = false;
+  tabNav.parentElement.classList.add('tabs-ready');
+}
+
+/* Copy controls include a polite status announcement and a legacy fallback. */
+document.querySelectorAll('[data-copy-target]').forEach(button => {
+  button.hidden = false;
   button.addEventListener('click', async () => {
     const target = document.getElementById(button.dataset.copyTarget);
     if (!target) return;
-
-    const text = target.textContent || '';
     const original = button.textContent;
-
+    const status = document.getElementById('copy-status');
+    let temp;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(target.textContent);
       } else {
-        const temp = document.createElement('textarea');
-        temp.value = text;
+        temp = document.createElement('textarea');
+        temp.value = target.textContent;
+        temp.setAttribute('aria-label', 'Code to copy');
+        temp.style.cssText = 'position:fixed;left:-10000px;top:0';
         document.body.appendChild(temp);
         temp.select();
-        document.execCommand('copy');
-        temp.remove();
+        if (!document.execCommand('copy')) throw new Error('Copy unavailable');
       }
       button.textContent = 'Copied';
-    } catch (error) {
-      button.textContent = 'Copy failed';
+      status.textContent = `${button.getAttribute('aria-label') || original}: copied to clipboard.`;
+    } catch (_) {
+      button.textContent = 'Select code';
+      status.textContent = 'Copy unavailable. Select the code and copy it manually.';
+    } finally {
+      if (temp) temp.remove();
+      button.focus({ preventScroll: true });
     }
-
-    window.setTimeout(() => {
-      button.textContent = original;
-    }, 1400);
+    window.setTimeout(() => { button.textContent = original; }, 1800);
   });
 });
 
-/* ── IntersectionObserver reveal ── */
-const observer = new IntersectionObserver(
-  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-  { threshold: 0.12 }
-);
-document.querySelectorAll('.reveal').forEach(n => observer.observe(n));
+/* Only off-screen sections are opted into reveal effects, after observation works. */
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.remove('reveal-pending');
+      revealObserver.unobserve(entry.target);
+    }
+  }), { threshold: 0, rootMargin: '0px 0px 40px 0px' });
+  document.querySelectorAll('.reveal').forEach(section => {
+    revealObserver.observe(section);
+    if (section.getBoundingClientRect().top > window.innerHeight) section.classList.add('reveal-pending');
+  });
+}
 
-/* ------------------------------------------------------------------------
-   EmbeddingViz - Canvas animation based on IMRNNs Figure 1
-   
-   Four stages, matching the paper's Figure 1:
-     0 - Static space (frozen retriever output, neutral colours)
-     1 - Query -> Doc modulation (relevant docs pulled closer, irrelevant pushed)
-     2 - Doc -> Query refinement (query shifts toward relevant cluster)
-     3 - Final modulated space (settled, token labels appear: Peso/Mexico/Raining/Sky)
-   ------------------------------------------------------------------------ */
+/* Four hand-positioned stages, inspired by Figure 1, using the shared SciFact example. */
 class EmbeddingViz {
   constructor(canvas) {
     this.canvas = canvas;
@@ -96,18 +128,7 @@ class EmbeddingViz {
     this.isPlaying = false;
     this.uiIdx = 0;
 
-    // ── Colour palette ──
-    this.C = {
-      amber:  '#f0b42a',
-      teal:   '#1dd3c0',
-      blue:   '#60a4f0',
-      rose:   '#e05060',
-      text:   'rgba(200,220,255,0.85)',
-      muted:  'rgba(130,155,185,0.65)',
-      grid:   'rgba(255,255,255,0.025)',
-      bg0:    '#060d18',
-      bg1:    '#0a1628',
-    };
+    this.syncColors();
 
     // ── Stage data (normalised coords 0–1, origin top-left) ──
     this.stages = [
@@ -121,8 +142,8 @@ class EmbeddingViz {
         tokensAlpha: 0,
         label: 'Static Embedding Space',
         pill:  'Step 1 / 4',
-        title: 'Projection into the working space',
-        desc:  'IMRNNs starts from the retriever\'s static embedding space and projects query and document embeddings into a compact working space.',
+        title: 'Project frozen embeddings',
+        desc:  'The base encoder produces query and document vectors. The learned projector maps them into the adapter’s working space.',
       },
       { // 1: Query → Doc
         q:  { x: 0.23, y: 0.50 },
@@ -135,7 +156,7 @@ class EmbeddingViz {
         label: 'Query → Document Modulation',
         pill:  'Step 2 / 4',
         title: 'The query adapter modulates documents',
-        desc:  'The query adapter predicts a query-conditioned transform that pulls relevant documents closer and begins pushing irrelevant ones away.',
+        desc:  'A learned query-conditioned transform adjusts D1, D2, and D3. Their illustrated positions indicate semantic alignment, not measured similarities.',
       },
       { // 2: Doc → Query
         q:  { x: 0.38, y: 0.42 },
@@ -148,7 +169,7 @@ class EmbeddingViz {
         label: 'Document → Query Refinement',
         pill:  'Step 3 / 4',
         title: 'The document adapter refines the query',
-        desc:  'Candidate documents produce document-side transforms whose aggregate shifts the query toward the relevant semantic neighbourhood.',
+        desc:  'Feedback from the candidate documents is aggregated to adjust the query vector before the final cosine scores are computed.',
       },
       { // 3: Final modulated space
         q:  { x: 0.44, y: 0.40 },
@@ -160,8 +181,8 @@ class EmbeddingViz {
         tokensAlpha: 1,
         label: 'Modulated Embedding Space',
         pill:  'Step 4 / 4',
-        title: 'Final ranking and token attribution',
-        desc:  'Relevant concepts dominate around the query while irrelevant concepts recede. Modulation vectors back-project to interpretable keywords: Peso, Mexico vs Raining, Sky.',
+        title: 'Score and inspect the vector changes',
+        desc:  'Cosine scores order the candidates. Exact modulation vectors can be back-projected to approximate vocabulary concepts such as access and citation. Labels here are schematic.',
       },
     ];
 
@@ -186,9 +207,34 @@ class EmbeddingViz {
     this.draw();
   }
 
+  syncColors() {
+    const style = getComputedStyle(document.documentElement);
+    const dark = style.colorScheme === 'dark';
+    this.C = {
+      amber: dark ? '#fbbf24' : '#996200',
+      teal: style.getPropertyValue('--violet').trim(),
+      blue: style.getPropertyValue('--accent').trim(),
+      rose: dark ? '#9ba8c0' : '#65758d',
+      text: style.getPropertyValue('--text').trim(),
+      muted: style.getPropertyValue('--muted').trim(),
+      grid: dark ? 'rgba(200,215,255,0.045)' : 'rgba(40,60,100,0.055)',
+      bg0: style.getPropertyValue('--surface').trim(),
+      bg1: style.getPropertyValue('--tinted').trim(),
+    };
+  }
+
+  goTo(idx) {
+    this.stop();
+    this.fromIdx = this.toIdx = (idx + this.stages.length) % this.stages.length;
+    this.t = 1;
+    this.holdTimer = 0;
+    this._updateUI(this.toIdx);
+    this.draw();
+  }
+
   resize() {
     const w = this.canvas.parentElement.clientWidth || 460;
-    const h = Math.max(290, Math.min(380, Math.round(w * 0.46)));
+    const h = Math.max(245, Math.min(330, Math.round(w * 0.49)));
     this.W  = w;
     this.H  = h;
     this.canvas.width  = w * this.dpr;
@@ -201,7 +247,7 @@ class EmbeddingViz {
   }
 
   // Normalised → screen pixels (with padding)
-  px(nx) { return 52 + nx * (this.W - 104); }
+  px(nx) { const padding = this.W < 400 ? 24 : 52; return padding + nx * (this.W - padding * 2); }
   py(ny) { return 40 + ny * (this.H - 80);  }
 
   // Ease in-out cubic
@@ -341,7 +387,7 @@ class EmbeddingViz {
     if (alpha < 0.02) return;
     const ctx    = this.ctx;
     const color  = positive ? this.C.teal  : this.C.rose;
-    const bgRGB  = positive ? '29,211,192' : '224,80,96';
+    const bgRGB = this._hexToRgb(color).join(',');
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.font = `600 9.5px "DM Sans", sans-serif`;
@@ -423,17 +469,16 @@ class EmbeddingViz {
       this.drawArrow(ax1, ay1, ax2, ay2, this.C.teal, vecAlpha * 0.75);
     }
 
-    const showDocLabels = tokAlpha < 0.15;
-    this.drawDot(d3.x, d3.y, 7,   this.C.rose,  showDocLabels ? 'D-' : '', stg >= 3 ? 0.42 : 0.82);
-    this.drawDot(d2.x, d2.y, 7,   this.C.blue,  showDocLabels ? 'D' : '', 0.82);
-    this.drawDot(d1.x, d1.y, 8.5, this.C.teal,  showDocLabels ? 'D+' : '', 0.92);
+
+    this.drawDot(d3.x, d3.y, 7,   this.C.rose,  'D3', stg >= 3 ? 0.42 : 0.82);
+    this.drawDot(d2.x, d2.y, 7,   this.C.blue,  'D2', 0.82);
+    this.drawDot(d1.x, d1.y, 8.5, this.C.teal,  'D1', 0.92);
     this.drawDot(q.x,  q.y,  11,  this.C.amber, 'Q',  1.0);
 
     if (tokAlpha > 0.01) {
-      this.drawToken('Peso',    d1.x - 16, d1.y - 32, true,  tokAlpha);
-      this.drawToken('Mexico',  d1.x + 42, d1.y - 8,  true,  tokAlpha);
-      this.drawToken('Raining', d3.x - 34, d3.y - 34, false, tokAlpha * 0.55);
-      this.drawToken('Sky',     d3.x + 18, d3.y - 52, false, tokAlpha * 0.55);
+      this.drawToken('access', d1.x - 24, d1.y - 36, true, tokAlpha);
+      this.drawToken('citation', d1.x + 18, d1.y + 28, true, tokAlpha);
+      this.drawToken('peer review', Math.min(this.W - 45, d3.x - 12), d3.y - 35, false, tokAlpha * 0.8);
     }
 
     this.drawStageLabel(this.stages[this.uiIdx].label, 0.8);
@@ -476,45 +521,54 @@ class EmbeddingViz {
   }
 }
 
-/* ── Boot ── */
+/* Stop rendering outside the viewport or in a background tab. Manual navigation pauses motion. */
 const canvas = document.getElementById('embedding-canvas');
-if (canvas) {
+if (canvas && canvas.getContext('2d')) {
   const viz = new EmbeddingViz(canvas);
+  const controls = document.getElementById('viz-controls');
   const toggle = document.getElementById('viz-toggle');
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let wantsMotion = !motionQuery.matches;
+  let inView = false;
+  controls.hidden = false;
 
-  const syncToggle = () => {
-    if (!toggle) return;
-    toggle.textContent = viz.isPlaying ? 'Pause Motion' : 'Play Motion';
-    toggle.setAttribute('aria-pressed', viz.isPlaying ? 'true' : 'false');
+  const syncPlayback = () => {
+    const shouldRender = wantsMotion && inView && !document.hidden;
+    if (shouldRender) viz.start();
+    else if (viz.isPlaying) viz.stop();
+    toggle.textContent = wantsMotion ? 'Pause motion' : 'Play motion';
+    toggle.setAttribute('aria-pressed', String(wantsMotion));
+    canvas.dataset.rendering = String(viz.isPlaying);
   };
-
-  if (!motionQuery.matches) viz.start();
-  syncToggle();
-
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      if (viz.isPlaying) viz.stop();
-      else viz.start();
-      syncToggle();
-    });
-  }
-
-  const handleMotionPreference = event => {
-    if (event.matches) viz.stop();
-    else if (!viz.isPlaying) viz.start();
-    syncToggle();
+  toggle.addEventListener('click', () => { wantsMotion = !wantsMotion; syncPlayback(); });
+  const step = direction => {
+    wantsMotion = false;
+    viz.goTo(viz.uiIdx + direction);
+    syncPlayback();
+    document.getElementById('copy-status').textContent = `${viz.stages[viz.uiIdx].pill}: ${viz.stages[viz.uiIdx].title}`;
   };
-
-  if (typeof motionQuery.addEventListener === 'function') {
-    motionQuery.addEventListener('change', handleMotionPreference);
-  } else if (typeof motionQuery.addListener === 'function') {
-    motionQuery.addListener(handleMotionPreference);
-  }
-
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => viz.resize(), 200);
+  document.getElementById('viz-prev').addEventListener('click', () => step(-1));
+  document.getElementById('viz-next').addEventListener('click', () => step(1));
+  motionQuery.addEventListener('change', event => {
+    wantsMotion = !event.matches;
+    syncPlayback();
   });
+  if ('IntersectionObserver' in window) {
+    const visibilityObserver = new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting;
+      syncPlayback();
+    }, { threshold: 0 });
+    visibilityObserver.observe(canvas);
+  } else {
+    inView = true;
+  }
+  document.addEventListener('visibilitychange', syncPlayback);
+  window.addEventListener('themechange', () => { viz.syncColors(); viz.draw(); });
+  if ('ResizeObserver' in window) {
+    const resizeObserver = new ResizeObserver(() => viz.resize());
+    resizeObserver.observe(canvas.parentElement);
+  } else {
+    window.addEventListener('resize', () => viz.resize());
+  }
+  syncPlayback();
 }
