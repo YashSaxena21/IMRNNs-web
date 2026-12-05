@@ -4,16 +4,6 @@ The static project site for **IMRNNs: An Efficient Method for Interpretable Dens
 
 [Live website](https://yashsaxena21.github.io/IMRNNs-web/) · [Published paper](https://aclanthology.org/2026.findings-eacl.333/) · [PDF](https://aclanthology.org/2026.findings-eacl.333.pdf) · [DOI](https://doi.org/10.18653/v1/2026.findings-eacl.333) · [PyPI 0.3.0](https://pypi.org/project/imrnns/0.3.0/) · [Code and documentation](https://github.com/YashSaxena21/IMRNNs) · [Model repository](https://huggingface.co/yashsaxena21/IMRNNs) · [Portfolio](https://yashsaxena21.github.io/Portfolio/)
 
-## Preview
-
-No build step or production JavaScript dependencies are needed. Serve this directory:
-
-```bash
-python3 -m http.server 8000
-```
-
-Open <http://localhost:8000>. GitHub Pages serves the same files directly.
-
 ## Content and interaction
 
 The Python examples target the published `imrnns==0.3.0` package and the official 384-dimensional MiniLM–SciFact adapter. Ranking, explanation, and embedding integration share SciFact claim 130 and the same three official document titles. Expected pairwise output is separate from the full 300-query checkpoint evaluation and the paper's seven-benchmark aggregate gains.
