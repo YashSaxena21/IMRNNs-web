@@ -31,12 +31,13 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-checks.txt
 python scripts/check_examples.py
-python scripts/check_links.py --strict
+python -m unittest discover -s tests -p 'test_*.py'
+python scripts/check_links.py --strict --allow-unverified-host www.linkedin.com
 ```
 
 `check_examples.py` extracts the actual displayed code from `index.html` and executes it against the installed PyPI release. It verifies the ranking and scores, explanation vectors and HTML export, equivalent embedding rankings, local and offline loads, and an upload dry run. Training and submission commands are parsed by the release's actual CLI, including consistent cache/output paths; the check does not run full training or submit a model publicly. First execution downloads the public encoder and adapter and can take several minutes.
 
-`check_links.py` checks local files, unique IDs, internal anchors, citation metadata, structured publication data, and external targets. It also verifies linked GitHub Markdown headings and the portfolio publication anchor. `--local` runs the deterministic offline subset. Without `--strict`, remote 403/429 access restrictions are reported as unverified rather than being classified as broken links.
+`check_links.py` checks local files, unique IDs, internal anchors, citation metadata, structured publication data, and external targets. It also verifies linked GitHub Markdown headings and the portfolio publication anchor. `--local` runs the deterministic offline subset. Access restrictions (HTTP 403/429, plus LinkedIn's HTTP 999) are reported as unverified. Strict mode fails on unverified targets unless their exact host is explicitly allowed with `--allow-unverified-host`. CI allows unverified responses from `www.linkedin.com`, which restricts automated access; missing pages and other broken links on that host still fail.
 
 The same checks run in `.github/workflows/website-checks.yml` on pushes, pull requests, and manual dispatch. External checks require access to the linked public services.
 

@@ -1,13 +1,14 @@
 """Check local files/fragments, scholarly metadata, and public link targets.
 
 Use --local for the deterministic offline subset. --strict also fails on remote
-access restrictions; otherwise 403/429 are reported as unverified restrictions.
+access restrictions. --allow-unverified-host exempts an explicitly named host
+from that strict-mode rule; broken links on that host still fail.
 """
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 import argparse
 import json
@@ -75,7 +76,10 @@ def remote(url):
             if error.code in (429, 500, 502, 503, 504) and attempt < 2:
                 time.sleep(attempt + 1)
                 continue
-            return ("UNVERIFIED" if error.code in (403, 429) else "FAIL", url, error.code)
+            host = (urlsplit(url).hostname or "").lower()
+            linkedin_restriction = error.code == 999 and host in ("linkedin.com", "www.linkedin.com")
+            restricted = error.code in (403, 429) or linkedin_restriction
+            return ("UNVERIFIED" if restricted else "FAIL", url, error.code)
         except (URLError, TimeoutError, OSError) as error:
             if attempt < 2:
                 continue
@@ -86,7 +90,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--local", action="store_true")
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument(
+        "--allow-unverified-host", action="append", default=[], metavar="HOST",
+        help="Report access restrictions on this exact host without failing strict mode; repeat as needed.",
+    )
     args = parser.parse_args()
+    allowed_hosts = {host.lower() for host in args.allow_unverified_host}
     page = Page()
     source = (ROOT / "index.html").read_text()
     page.feed(source)
@@ -118,7 +127,8 @@ def main():
         with ThreadPoolExecutor(max_workers=5) as executor:
             for state, url, detail in executor.map(remote, sorted(external)):
                 print(state, detail, url)
-                if state == "FAIL" or state == "UNVERIFIED" and args.strict:
+                host = (urlsplit(url).hostname or "").lower()
+                if state == "FAIL" or (state == "UNVERIFIED" and args.strict and host not in allowed_hosts):
                     failures.append(f"{state}: {url}: {detail}")
     for failure in failures:
         print("FAIL", failure)
