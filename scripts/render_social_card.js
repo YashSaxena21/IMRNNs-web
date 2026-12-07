@@ -22,7 +22,7 @@ const { pathToFileURL } = require('node:url');
       img { width:208px;height:208px;padding:14px;background:white;border-radius:24px; }
       .bottom { position:absolute;bottom:44px;left:64px;right:64px;border-top:1px solid #2d3548;padding-top:23px;font-size:15px;display:flex;justify-content:space-between;gap:30px;color:#cbd5e1; }
       .bottom span:last-child { color:#93baff;white-space:nowrap; }
-    </style></head><body><div class="card"><div class="top">Findings of EACL 2026 <span>Open-source research · IMRNNs 0.3.0</span></div><div class="content"><div><h1>IMRNNs</h1><h2>An Efficient Method for <em>Interpretable Dense Retrieval</em> via Embedding Modulation</h2></div><img src="assets/imrnns-given-icon-tight.png" alt="IMRNNs logo"></div><div class="bottom"><span>Yash Saxena · Ankur Padia · Kalpa Gunaratna · Manas Gaur</span><span>Paper / Code / Models</span></div></div></body></html>`);
+    </style></head><body><div class="card"><div class="top">Findings of EACL 2026 <span>Open-source research · Code and models</span></div><div class="content"><div><h1>IMRNNs</h1><h2>An Efficient Method for <em>Interpretable Dense Retrieval</em> via Embedding Modulation</h2></div><img src="assets/imrnns-given-icon-tight.png" alt="IMRNNs logo"></div><div class="bottom"><span>Yash Saxena · Ankur Padia · Kalpa Gunaratna · Manas Gaur</span><span>Paper / Code / Models</span></div></div></body></html>`);
   await page.evaluate(() => document.fonts.ready);
   await page.locator('img').evaluate(img => img.decode());
   await page.screenshot({ path: path.join(root, 'assets/og-card.png') });

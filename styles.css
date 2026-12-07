@@ -455,3 +455,16 @@ td { font-family: 'JetBrains Mono', monospace; font-size: .74rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Featured retrieval case */
+.rank-feature { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: clamp(18px, 3vw, 28px); margin-bottom: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; }
+.rank-feature h3 { margin: 5px 0; }
+.rank-feature p:not(.eyebrow) { margin-block: 9px; }
+.rank-feature-result { display: grid; justify-items: start; gap: 3px; border-left: 3px solid var(--accent); padding-left: 16px; }
+.rank-feature-result strong { font-size: clamp(1.2rem, 3vw, 1.85rem); line-height: 1.2; }
+.rank-feature-result > span { color: var(--muted); font-size: .8rem; }
+.walkthrough-title { margin-bottom: 14px; }
+@media (max-width: 680px) {
+  .rank-feature { grid-template-columns: 1fr; gap: 12px; }
+  .rank-feature-result { grid-row: 1; }
+}

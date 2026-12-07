@@ -39,7 +39,7 @@ class Examples(HTMLParser):
 
 
 def main():
-    assert version("imrnns") == "0.3.0", "Install imrnns[train,eval]==0.3.0 before checking examples."
+    assert version("imrnns") == "0.3.2", "Install imrnns[train,eval]==0.3.2 before checking examples."
     from imrnns.cli import build_parser
     import numpy as np
 
@@ -86,7 +86,7 @@ def main():
                             assert [r.index for r in results] == [0, 1, 2]
                     print(f"PASS execute {example_id}")
                 elif kind == "install":
-                    assert "imrnns" in source and "==0.3.0" in source
+                    assert "imrnns" in source and "==0.3.2" in source
                     print(f"PASS release pin {example_id}")
                 elif kind == "shell":
                     for command in source.replace("\\\n", " ").splitlines():
@@ -111,7 +111,7 @@ def main():
     assert cache.datasets_dir == train.datasets_dir == evaluate.datasets_dir
     assert evaluate.checkpoint == train.output_dir / "imrnns-minilm-scifact.pt"
     print("PASS cache, training, and evaluation paths agree")
-    print("All displayed Python examples executed; all shell examples accepted by IMRNNs 0.3.0.")
+    print("All displayed Python examples executed; all shell examples accepted by IMRNNs 0.3.2.")
 
 if __name__ == "__main__":
     main()

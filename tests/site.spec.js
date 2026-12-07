@@ -114,3 +114,16 @@ test('storage denial and missing observers preserve content and controls', async
   await expect(page.getByRole('tab', { name: 'Rank text' })).toBeVisible();
   await expect(page.locator('#ecosystem')).toHaveCSS('opacity', '1');
 });
+
+test('featured rank improvement and released adapter inventory are discoverable', async ({ page }) => {
+  await page.goto('/');
+  const example = page.locator('#walkthrough');
+  await expect(example.getByRole('heading', { name: /yeast gene promoters/ })).toBeVisible();
+  await expect(example.locator('.rank-feature-result strong')).toContainText(/Rank 12.*rank 2/);
+  await expect(example.getByRole('heading', { name: 'Try a three-title walkthrough' })).toBeVisible();
+  const inventory = page.locator('#checkpoints');
+  for (const [task, score] of [['CUAD', '0.5630'], ['ContractNLI', '0.4045'], ['ComLQ', '0.8111']]) {
+    await expect(inventory.getByRole('row', { name: new RegExp(task + ' ·') })).toContainText(score);
+  }
+  await expect(page.locator('#code-install')).toContainText('imrnns==0.3.2');
+});
